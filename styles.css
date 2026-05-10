@@ -1,0 +1,393 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --panel-soft: #eef3f7;
+  --text: #1e2833;
+  --muted: #627084;
+  --line: #cfd8e3;
+  --accent: #0f766e;
+  --accent-strong: #0a5f59;
+  --danger: #c73636;
+  --shadow: 0 14px 34px rgba(22, 35, 51, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(180deg, #f8fafc 0%, var(--bg) 62%, #edf2f7 100%);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button,
+select {
+  min-height: 44px;
+}
+
+button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+button:hover {
+  background: var(--accent-strong);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+button.secondary {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+button.secondary:hover {
+  background: var(--panel-soft);
+}
+
+button.subtle-action {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 32px;
+  padding: 0 2px;
+}
+
+button.subtle-action:hover {
+  background: transparent;
+  color: var(--text);
+  text-decoration: underline;
+}
+
+button.subtle-action img {
+  height: 16px;
+  width: 16px;
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+button.icon-button {
+  align-items: center;
+  display: inline-flex;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  width: 48px;
+}
+
+button.icon-button img {
+  height: 24px;
+  width: 24px;
+}
+
+.screen {
+  margin: 0 auto;
+  max-width: 860px;
+  min-width: 0;
+  min-height: 100vh;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+}
+
+.center-screen {
+  align-items: center;
+  display: flex;
+  min-height: calc(100vh - 48px);
+  justify-content: center;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(207, 216, 227, 0.86);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  width: min(100%, 560px);
+}
+
+.panel h1,
+.panel h2 {
+  font-size: 1.5rem;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.panel p {
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0 0 16px;
+}
+
+.actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.text-button {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.text-button img {
+  height: 20px;
+  width: 20px;
+}
+
+.setup-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.number-list {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(7, minmax(38px, 1fr));
+}
+
+.number-chip {
+  align-items: center;
+  background: #edf4f2;
+  border: 1px solid #c4ddd8;
+  border-radius: 8px;
+  color: #154842;
+  display: flex;
+  font-size: 1.05rem;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 42px;
+}
+
+.field-row {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+}
+
+.field-row label {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+select {
+  appearance: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0 42px 0 12px;
+}
+
+.share-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 8px;
+  min-height: 1.3em;
+  overflow-wrap: anywhere;
+}
+
+.game-shell {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.toolbar {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, 48px);
+  justify-content: flex-end;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 2;
+}
+
+.toolbar [data-action="flip"] {
+  grid-column: 2;
+}
+
+.canvas-wrap {
+  background: #ffffff;
+  border: 1px solid rgba(207, 216, 227, 0.9);
+  border-radius: 8px;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  touch-action: none;
+  width: 100%;
+}
+
+#gameCanvas {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  touch-action: none;
+}
+
+.game-status {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-weight: 700;
+  gap: 10px 16px;
+  justify-content: center;
+}
+
+.time-value,
+.total-time {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.time-button {
+  background: transparent;
+  border: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.time-button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.time-button:not(:disabled) {
+  text-decoration: underline;
+}
+
+.total-time {
+  background: transparent;
+  border: 0;
+  min-height: 0;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.round-list {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.round-list table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+
+.round-list th,
+.round-list td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.round-list tr:last-child td {
+  border-bottom: 0;
+}
+
+.game-footer {
+  align-items: center;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.progress-option {
+  align-items: center;
+  color: var(--text);
+  display: flex;
+  font-weight: 700;
+  gap: 8px;
+}
+
+.progress-option input {
+  height: 18px;
+  width: 18px;
+}
+
+.move-link {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  min-height: 0;
+  padding: 4px;
+  text-decoration: underline;
+}
+
+.confirm-actions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 620px) {
+  .screen {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .toolbar {
+    gap: 6px;
+  }
+
+  .number-list {
+    grid-template-columns: repeat(4, minmax(42px, 1fr));
+  }
+
+  .actions,
+  .confirm-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .text-button {
+    justify-content: center;
+    width: 100%;
+  }
+}
